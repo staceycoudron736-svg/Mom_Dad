@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Our Family App">
+<meta name="theme-color" content="#1565C0">
+<title>Our Family App 🐾</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --gold:#1976D2; --gold-dark:#0D47A1; --gold-light:#E3F2FD;
+  --warm:#E8F4FD; --cream:#F0F7FF; --text:#1a1a1a;
+  --muted:#555; --white:#fff; --green:#2E7D32; --red:#C62828; --blue:#1565C0;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--cream);color:var(--text);font-size:20px;}
+.container{max-width:800px;margin:0 auto;padding:12px 12px 110px;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#0D47A1,#1976D2,#42A5F5);
+  border-radius:18px;padding:20px 18px;margin-bottom:14px;
+  box-shadow:0 4px 16px rgba(13,71,161,0.4);}
+.header-top{display:flex;align-items:center;gap:14px;}
+.header-dogs{font-size:44px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));}
+.header-title{color:#fff;font-size:24px;font-weight:900;text-shadow:0 1px 4px rgba(0,0,0,0.4);line-height:1.2;}
+.header-sub{color:#E3F2FD;font-size:15px;margin-top:4px;font-weight:600;}
+.header-date{color:#BBDEFB;font-size:13px;margin-top:2px;}
+
+/* SYNC */
+.sync-bar{text-align:center;padding:7px;font-size:14px;font-weight:700;
+  border-radius:10px;margin-bottom:10px;}
+.sync-bar.online{background:#d4edda;color:#155724;}
+.sync-bar.offline{background:#fff3cd;color:#856404;}
+
+/* NAV */
+.nav-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px;}
+.nav-btn{background:white;border:2.5px solid var(--gold);padding:10px 3px 9px;
+  font-size:10px;font-weight:800;color:var(--gold-dark);border-radius:12px;
+  cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.nav-btn .ni{font-size:24px;line-height:1;}
+.nav-btn.active{background:var(--gold);color:white;border-color:var(--gold-dark);}
+
+/* CARDS */
+.card{background:white;border-radius:16px;padding:18px;margin-bottom:14px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);border-left:5px solid var(--gold);}
+.card-title{font-size:20px;font-weight:800;color:var(--gold-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+
+/* QUOTE */
+.quote-card{background:linear-gradient(135deg,#0D47A1,#1976D2);
+  border-radius:16px;padding:18px;margin-bottom:14px;color:white;text-align:center;}
+.quote-text{font-size:18px;font-style:italic;line-height:1.55;margin-bottom:6px;}
+.quote-attr{font-size:13px;opacity:0.8;}
+
+/* DOG TIP */
+.dog-card{background:linear-gradient(135deg,#E3F2FD,#E8EAF6);
+  border-radius:16px;padding:18px;margin-bottom:14px;border:2px solid #90CAF9;}
+.dog-card-title{font-size:19px;font-weight:800;color:#0D47A1;margin-bottom:10px;}
+.dog-tip{font-size:18px;line-height:1.5;color:#1565C0;}
+
+/* REMINDERS LIST */
+.reminder-item{display:flex;align-items:flex-start;gap:12px;padding:14px;
+  background:var(--warm);border-radius:12px;margin-bottom:10px;border:1px solid #90CAF9;}
+.reminder-icon{font-size:26px;flex-shrink:0;margin-top:2px;}
+.reminder-text{flex:1;}
+.reminder-label{font-size:19px;font-weight:700;color:var(--text);}
+.reminder-time{font-size:16px;color:var(--muted);margin-top:2px;}
+.reminder-done{background:#E8F5E9;border-color:#A5D6A7;}
+.reminder-done .reminder-label{text-decoration:line-through;color:#888;}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:16px;font-size:20px;font-weight:800;
+  border:none;border-radius:14px;cursor:pointer;margin-bottom:10px;text-align:center;}
+.btn-gold{background:#1976D2;color:white;}
+.btn-green{background:#2E7D32;color:white;}
+.btn-red{background:#C62828;color:white;}
+.btn-blue{background:#1565C0;color:white;}
+.btn-gray{background:#666;color:white;}
+.btn-outline{background:white;color:var(--gold-dark);border:2.5px solid var(--gold);}
+
+/* INPUTS */
+.form-group{margin-bottom:14px;}
+.form-label{font-size:18px;font-weight:700;color:var(--gold-dark);margin-bottom:6px;display:block;}
+.form-input{width:100%;padding:14px;font-size:19px;border:2.5px solid #ccc;
+  border-radius:12px;background:white;color:var(--text);}
+.form-input:focus{outline:none;border-color:var(--gold);}
+select.form-input{cursor:pointer;}
+textarea.form-input{resize:vertical;min-height:100px;}
+
+/* MED ITEMS */
+.med-item{background:white;border-radius:14px;padding:16px;margin-bottom:12px;
+  border-left:5px solid #1565C0;box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+.med-name{font-size:21px;font-weight:800;color:#1565C0;}
+.med-detail{font-size:17px;color:var(--muted);margin-top:4px;}
+.med-refill{font-size:16px;margin-top:6px;padding:6px 10px;border-radius:8px;
+  display:inline-block;font-weight:700;}
+.refill-ok{background:#d4edda;color:#155724;}
+.refill-soon{background:#fff3cd;color:#856404;}
+.refill-now{background:#f8d7da;color:#721c24;}
+
+/* BILL ITEMS */
+.bill-item{background:white;border-radius:14px;padding:16px;margin-bottom:12px;
+  border-left:5px solid #C62828;box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+.bill-name{font-size:21px;font-weight:800;color:#C62828;}
+.bill-detail{font-size:17px;color:var(--muted);margin-top:4px;}
+.bill-paid{border-left-color:#2E7D32;}
+.bill-paid .bill-name{color:#2E7D32;}
+
+/* BUDGET */
+.budget-tile{text-align:center;background:var(--warm);border-radius:14px;padding:16px;border:2px solid #90CAF9;}
+.budget-label{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.budget-val{font-size:28px;font-weight:900;color:var(--gold-dark);}
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+
+/* NOTES */
+.note-item{background:white;border-radius:14px;padding:16px;margin-bottom:12px;
+  border-left:5px solid var(--gold);box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+.note-text{font-size:19px;line-height:1.5;color:var(--text);}
+.note-date{font-size:14px;color:var(--muted);margin-top:6px;}
+
+/* DR ITEMS */
+.dr-item{background:white;border-radius:14px;padding:16px;margin-bottom:12px;
+  border-left:5px solid #7B1FA2;box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+.dr-name{font-size:21px;font-weight:800;color:#7B1FA2;}
+.dr-detail{font-size:17px;color:var(--muted);margin-top:4px;}
+
+/* POPUP */
+.popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.75);z-index:1000;justify-content:center;align-items:center;padding:16px;}
+.popup.show{display:flex;}
+.popup-inner{background:white;padding:24px;border-radius:20px;
+  max-width:400px;width:100%;border-top:6px solid var(--gold);}
+.popup-inner h2{color:var(--gold-dark);font-size:22px;margin-bottom:14px;}
+
+/* SECTION */
+.section{display:none;}
+.section.active{display:block;}
+
+/* URGENT */
+.urgent-banner{background:#C62828;color:white;border-radius:14px;padding:16px;
+  margin-bottom:14px;font-size:18px;font-weight:800;text-align:center;}
+
+/* PRINT */
+@media print{
+  .nav-buttons,.btn,.header,.sync-bar{display:none!important;}
+  .card{box-shadow:none;border:1px solid #ccc;}
+  body{font-size:18pt;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-dogs">🐾🐕🐾</div>
+      <div>
+        <div class="header-title">Our Family App 💛</div>
+        <div class="header-sub" id="headerGreeting">Good morning! Have a wonderful day ☀️</div>
+        <div class="header-date" id="headerDate"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNC -->
+  <div class="sync-bar offline" id="syncBar">⏳ Loading...</div>
+
+  <!-- NAV -->
+  <div class="nav-buttons">
+    <button class="nav-btn active" onclick="nav('home')" id="nav-home">
+      <span class="ni">🏠</span>HOME
+    </button>
+    <button class="nav-btn" onclick="nav('meds')" id="nav-meds">
+      <span class="ni">💊</span>MEDS
+    </button>
+    <button class="nav-btn" onclick="nav('bills')" id="nav-bills">
+      <span class="ni">💳</span>BILLS
+    </button>
+    <button class="nav-btn" onclick="nav('notes')" id="nav-notes">
+      <span class="ni">📝</span>NOTES
+    </button>
+    <button class="nav-btn" onclick="nav('more')" id="nav-more">
+      <span class="ni">⚙️</span>MORE
+    </button>
+  </div>
+
+  <!-- ══ HOME ══ -->
+  <div class="section active" id="sec-home">
+
+    <!-- Quote of the day -->
+    <div class="quote-card" id="quoteCard">
+      <div style="font-size:32px;margin-bottom:8px;">💛</div>
+      <div class="quote-text" id="quoteText"></div>
+      <div class="quote-attr" id="quoteAttr"></div>
+    </div>
+
+    <!-- Dog tip of the day -->
+    <div class="dog-card">
+      <div class="dog-card-title">🐕 Dog Tip of the Day</div>
+      <div class="dog-tip" id="dogTip"></div>
+    </div>
+
+    <!-- Today's Reminders -->
+    <div class="card">
+      <div class="card-title">⏰ Today's Reminders</div>
+      <div id="todayReminders"></div>
+      <button class="btn btn-outline" onclick="nav('meds')" style="margin-top:6px;">💊 See All Medications</button>
+      <button class="btn btn-outline" onclick="nav('bills')" style="margin-top:6px;">💳 See All Bills</button>
+    </div>
+
+    <!-- Quick Note -->
+    <div class="card">
+      <div class="card-title">📝 Quick Note</div>
+      <div class="form-group">
+        <textarea class="form-input" id="quickNoteText" placeholder="Write something to remember..." rows="3"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="saveQuickNote()">💾 Save This Note</button>
+    </div>
+
+    <button class="btn btn-blue" onclick="setReminder()" style="font-size:22px;padding:18px;">
+      ⏰ Set a Reminder Right Now
+    </button>
+
+  </div>
+
+  <!-- ══ MEDICATIONS ══ -->
+  <div class="section" id="sec-meds">
+    <div class="card">
+      <div class="card-title">💊 Medications</div>
+      <div id="medsList"><div style="text-align:center;color:#888;padding:20px;font-size:18px;">No medications added yet.<br>Tap the button below to add one! 👇</div></div>
+      <button class="btn btn-blue" onclick="showAddMed()">➕ Add a Medication</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔔 Refill Reminders</div>
+      <div id="refillList"><div style="color:#888;font-size:17px;padding:10px;">Add medications above to track refills.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🩺 Doctor Appointments</div>
+      <div id="drList"><div style="text-align:center;color:#888;padding:20px;font-size:18px;">No appointments added yet.</div></div>
+      <button class="btn btn-outline" onclick="showAddDr()" style="border-color:#7B1FA2;color:#7B1FA2;">➕ Add an Appointment</button>
+    </div>
+  </div>
+
+  <!-- ══ BILLS ══ -->
+  <div class="section" id="sec-bills">
+    <div class="card">
+      <div class="card-title">💳 Monthly Bills</div>
+      <div id="billsList"><div style="text-align:center;color:#888;padding:20px;font-size:18px;">No bills added yet.<br>Tap the button below! 👇</div></div>
+      <button class="btn btn-red" onclick="showAddBill()">➕ Add a Bill</button>
+    </div>
+  </div>
+
+  <!-- ══ NOTES ══ -->
+  <div class="section" id="sec-notes">
+    <div class="card">
+      <div class="card-title">📝 Our Notes</div>
+      <div id="notesList"><div style="text-align:center;color:#888;padding:20px;font-size:18px;">No notes yet.<br>Write something to remember! 👇</div></div>
+      <div class="form-group" style="margin-top:10px;">
+        <textarea class="form-input" id="newNoteText" placeholder="Type your note here..." rows="4"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="saveNote()">💾 Save Note</button>
+    </div>
+  </div>
+
+  <!-- ══ MORE ══ -->
+  <div class="section" id="sec-more">
+
+    <!-- Budget -->
+    <div class="card">
+      <div class="card-title">💰 Budget Tracker</div>
+      <div class="budget-grid">
+        <div class="budget-tile"><div class="budget-label">Monthly Income</div><div class="budget-val" id="budgetIncome">$0</div></div>
+        <div class="budget-tile"><div class="budget-label">Total Bills</div><div class="budget-val" id="budgetBills" style="color:#C62828;">$0</div></div>
+        <div class="budget-tile"><div class="budget-label">Spent</div><div class="budget-val" id="budgetSpent" style="color:#C62828;">$0</div></div>
+        <div class="budget-tile"><div class="budget-label">Left Over</div><div class="budget-val" id="budgetLeft" style="color:#2E7D32;">$0</div></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Monthly Income</label>
+        <input type="number" class="form-input" id="incomeInput" placeholder="e.g. 2500" oninput="saveBudget()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Other Monthly Spending</label>
+        <input type="number" class="form-input" id="spentInput" placeholder="e.g. 300 (groceries, gas...)" oninput="saveBudget()">
+      </div>
+    </div>
+
+    <!-- Calendar / Upcoming -->
+    <div class="card">
+      <div class="card-title">📅 Upcoming Events</div>
+      <div id="upcomingList"><div style="color:#888;font-size:17px;padding:10px;">Add doctor appointments and bills to see them here automatically.</div></div>
+    </div>
+
+    <!-- Export / Print -->
+    <div class="card">
+      <div class="card-title">🖨️ Print or Save</div>
+      <p style="font-size:17px;color:#555;margin-bottom:14px;line-height:1.5;">
+        Print your medications, bills, and notes — great for doctor visits!<br>
+        On your phone: tap <strong>Share → Print</strong> after pressing the button below.
+      </p>
+      <button class="btn btn-green" onclick="printAll()">🖨️ Print Everything</button>
+      <button class="btn btn-blue" onclick="exportData()">📤 Export / Save a Backup</button>
+    </div>
+
+    <!-- Settings -->
+    <div class="card">
+      <div class="card-title">⚙️ Settings</div>
+      <div class="form-group">
+        <label class="form-label">Your Names (so we can greet you!)</label>
+        <input type="text" class="form-input" id="namesInput" placeholder="e.g. Mom & Dad" oninput="saveSettings()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">🐕 Dog 1 Name</label>
+        <input type="text" class="form-input" id="dog1Input" placeholder="Dog's name" oninput="saveSettings()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">🐕 Dog 2 Name</label>
+        <input type="text" class="form-input" id="dog2Input" placeholder="Dog's name" oninput="saveSettings()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">🐕 Dog 3 Name</label>
+        <input type="text" class="form-input" id="dog3Input" placeholder="Dog's name" oninput="saveSettings()">
+      </div>
+      <button class="btn btn-gold" onclick="saveSettings();alert('✅ Settings saved! 💛')">💾 Save Settings</button>
+    </div>
+
+  </div>
+</div><!-- end container -->
+
+<!-- ═══ POPUP: ADD MED ═══ -->
+<div class="popup" id="addMedPopup">
+  <div class="popup-inner">
+    <h2>💊 Add a Medication</h2>
+    <div class="form-group">
+      <label class="form-label">Medication Name</label>
+      <input type="text" class="form-input" id="medName" placeholder="e.g. Metformin">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Dosage</label>
+      <input type="text" class="form-input" id="medDose" placeholder="e.g. 500mg">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Take it when?</label>
+      <select class="form-input" id="medTime">
+        <option value="morning">🌅 Morning</option>
+        <option value="noon">☀️ Noon</option>
+        <option value="evening">🌆 Evening</option>
+        <option value="bedtime">🌙 Bedtime</option>
+        <option value="asneeded">💫 As Needed</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Pills Left (for refill reminder)</label>
+      <input type="number" class="form-input" id="medPills" placeholder="e.g. 30">
+    </div>
+    <div class="form-group">
+      <label class="form-label">For who?</label>
+      <select class="form-input" id="medWho">
+        <option value="both">Both of us</option>
+        <option value="mom">Mom</option>
+        <option value="dad">Dad</option>
+      </select>
+    </div>
+    <button class="btn btn-blue" onclick="saveMed()">💾 Save Medication</button>
+    <button class="btn btn-gray" onclick="closePopup('addMedPopup')">✖ Cancel</button>
+  </div>
+</div>
+
+<!-- ═══ POPUP: ADD BILL ═══ -->
+<div class="popup" id="addBillPopup">
+  <div class="popup-inner">
+    <h2>💳 Add a Bill</h2>
+    <div class="form-group">
+      <label class="form-label">Bill Name</label>
+      <input type="text" class="form-input" id="billName" placeholder="e.g. Electric, Phone, Rent">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount Due</label>
+      <input type="number" class="form-input" id="billAmount" placeholder="e.g. 120">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Due Day of Month</label>
+      <input type="number" class="form-input" id="billDay" placeholder="e.g. 15" min="1" max="31">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Paid this month?</label>
+      <select class="form-input" id="billPaid">
+        <option value="no">❌ Not yet</option>
+        <option value="yes">✅ Already paid</option>
+      </select>
+    </div>
+    <button class="btn btn-red" onclick="saveBill()">💾 Save Bill</button>
+    <button class="btn btn-gray" onclick="closePopup('addBillPopup')">✖ Cancel</button>
+  </div>
+</div>
+
+<!-- ═══ POPUP: ADD DOCTOR ═══ -->
+<div class="popup" id="addDrPopup">
+  <div class="popup-inner">
+    <h2>🩺 Add a Doctor Appointment</h2>
+    <div class="form-group">
+      <label class="form-label">Doctor / Appointment</label>
+      <input type="text" class="form-input" id="drName" placeholder="e.g. Dr. Smith - Checkup">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="drDate">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Time</label>
+      <input type="time" class="form-input" id="drTime">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes (address, what to bring, etc.)</label>
+      <textarea class="form-input" id="drNotes" placeholder="e.g. Bring insurance card, fasting required" rows="3"></textarea>
+    </div>
+    <button class="btn btn-outline" style="border-color:#7B1FA2;color:#7B1FA2;" onclick="saveDr()">💾 Save Appointment</button>
+    <button class="btn btn-gray" onclick="closePopup('addDrPopup')">✖ Cancel</button>
+  </div>
+</div>
+
+<!-- ═══ POPUP: SET REMINDER ═══ -->
+<div class="popup" id="reminderPopup">
+  <div class="popup-inner">
+    <h2>⏰ Set a Reminder</h2>
+    <div class="form-group">
+      <label class="form-label">What do you need to remember?</label>
+      <input type="text" class="form-input" id="remText" placeholder="e.g. Take blood pressure pill">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Time</label>
+      <input type="time" class="form-input" id="remTime">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Repeat?</label>
+      <select class="form-input" id="remRepeat">
+        <option value="once">Just once today</option>
+        <option value="daily">Every day</option>
+        <option value="weekly">Every week</option>
+      </select>
+    </div>
+    <button class="btn btn-gold" onclick="saveReminder()">💾 Save Reminder</button>
+    <button class="btn btn-gray" onclick="closePopup('reminderPopup')">✖ Cancel</button>
+  </div>
+</div>
+
+<!-- ═══ POPUP: ALERT REMINDER ═══ -->
+<div class="popup" id="alertPopup">
+  <div class="popup-inner" style="text-align:center;">
+    <div style="font-size:52px;margin-bottom:10px;">⏰</div>
+    <h2 id="alertTitle" style="font-size:24px;color:#C62828;margin-bottom:12px;">Reminder!</h2>
+    <p id="alertMsg" style="font-size:20px;margin-bottom:20px;line-height:1.4;"></p>
+    <button class="btn btn-green" onclick="closePopup('alertPopup')">✅ Got it!</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA (localStorage based - works offline)
+// ══════════════════════════════════════════
+let meds = JSON.parse(localStorage.getItem('fam_meds') || '[]');
+let bills = JSON.parse(localStorage.getItem('fam_bills') || '[]');
+let notes = JSON.parse(localStorage.getItem('fam_notes') || '[]');
+let drs = JSON.parse(localStorage.getItem('fam_drs') || '[]');
+let reminders = JSON.parse(localStorage.getItem('fam_reminders') || '[]');
+let settings = JSON.parse(localStorage.getItem('fam_settings') || '{"names":"Mom & Dad","dog1":"","dog2":"","dog3":"","income":"","spent":""}');
+
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+// ══════════════════════════════════════════
+// QUOTES
+// ══════════════════════════════════════════
+const quotes = [
+  {text:"You are braver than you believe, stronger than you seem, and smarter than you think.", attr:"— A.A. Milne"},
+  {text:"Every day may not be good, but there is something good in every day.", attr:"— Alice Morse Earle"},
+  {text:"The secret of getting ahead is getting started.", attr:"— Mark Twain"},
+  {text:"You don't have to be great to start, but you have to start to be great.", attr:"— Zig Ziglar"},
+  {text:"Believe you can and you're halfway there.", attr:"— Theodore Roosevelt"},
+  {text:"It does not matter how slowly you go as long as you do not stop.", attr:"— Confucius"},
+  {text:"Keep your face always toward the sunshine, and shadows will fall behind you.", attr:"— Walt Whitman"},
+  {text:"Life is 10% what happens to you and 90% how you react to it.", attr:"— Charles R. Swindoll"},
+  {text:"Joy does not simply happen to us. We have to choose joy and keep choosing it.", attr:"— Henri J.M. Nouwen"},
+  {text:"What you do makes a difference, and you have to decide what kind of difference you want to make.", attr:"— Jane Goodall"},
+  {text:"You are never too old to set another goal or to dream a new dream.", attr:"— C.S. Lewis"},
+  {text:"In the middle of every difficulty lies opportunity.", attr:"— Albert Einstein"},
+  {text:"The best time to plant a tree was 20 years ago. The second best time is now.", attr:"— Chinese Proverb"},
+  {text:"Act as if what you do makes a difference. It does.", attr:"— William James"},
+  {text:"Happiness is not something ready-made. It comes from your own actions.", attr:"— Dalai Lama"},
+  {text:"Start where you are. Use what you have. Do what you can.", attr:"— Arthur Ashe"},
+  {text:"You are enough just as you are.", attr:"— Meghan Markle"},
+  {text:"The only way to do great work is to love what you do.", attr:"— Steve Jobs"},
+  {text:"With the new day comes new strength and new thoughts.", attr:"— Eleanor Roosevelt"},
+  {text:"Courage doesn't always roar. Sometimes it's the quiet voice at the end of the day.", attr:"— Mary Anne Radmacher"},
+  {text:"Count your age by friends, not years. Count your life by smiles, not tears.", attr:"— John Lennon"},
+  {text:"You have been assigned this mountain so you can show others it can be moved.", attr:"— Mel Robbins"},
+  {text:"Tough times never last, but tough people do.", attr:"— Dr. Robert H. Schuller"},
+  {text:"The sun is a daily reminder that we too can rise again from the darkness.", attr:"— S. Ajna"},
+  {text:"Your present circumstances don't determine where you can go; they merely determine where you start.", attr:"— Nido Qubein"},
+  {text:"Do one thing every day that scares you.", attr:"— Eleanor Roosevelt"},
+  {text:"Be the reason someone smiles today.", attr:"— Unknown"},
+  {text:"You are loved more than you know.", attr:"— Unknown"},
+  {text:"Every morning is a new chance to be better than yesterday.", attr:"— Unknown"},
+  {text:"Sending you love and light today. You've got this! 💛", attr:"— Your Family"}
+];
+
+// ══════════════════════════════════════════
+// DOG TIPS
+// ══════════════════════════════════════════
+const dogTips = [
+  "🐾 Dogs can smell your emotions! They sense when you're anxious or sad and will often come to comfort you.",
+  "🐕 A dog's nose print is unique — just like a human fingerprint. Your pups are one of a kind!",
+  "💤 Dogs sleep 12–14 hours a day on average. If your pup takes lots of naps, that's completely normal!",
+  "🎾 Regular playtime keeps dogs mentally sharp and reduces anxiety. Even 10 minutes a day makes a big difference!",
+  "🐶 Dogs have a sixth sense for weather changes. If your pup seems restless, a storm might be coming!",
+  "❤️ Dogs show love by making eye contact. When your dog gazes at you, they're giving you a 'visual hug'!",
+  "🦷 Brushing your dog's teeth 2–3 times a week can add years to their life by preventing heart disease.",
+  "🌊 Most dogs are natural swimmers — but always supervise near water, especially as they get older!",
+  "🐾 Dogs dream just like humans! Those little twitches and whimpers mean they're having adventures in their sleep.",
+  "🎵 Leaving soft classical music on while you're away helps calm anxious dogs.",
+  "🍎 Apples (without seeds), blueberries, and carrots make wonderful healthy dog treats!",
+  "🌡️ A dog's normal body temperature is 101–102.5°F — slightly warmer than ours!",
+  "👃 Your dog can smell thousands of times better than you. That nose knows everything!",
+  "🏃 Senior dogs still need daily walks — gentle exercise keeps their joints healthy and spirits high!",
+  "💊 Always give medications with a small treat or piece of cheese to make it easier for your pup.",
+  "🐕 Dogs yawn to calm themselves and others down. A yawn isn't just tiredness — it's a signal!",
+  "🛁 Most dogs only need a bath every 4–6 weeks unless they get into something messy!",
+  "🌿 Regular vet visits (even when healthy) catch problems early and keep tails wagging longer.",
+  "💛 Talking to your dogs every day — even just chatting — strengthens your bond beautifully.",
+  "🐾 Dogs wag their tails to the RIGHT when happy and to the LEFT when anxious. Watch for the direction!",
+  "🌙 Dogs feel most secure sleeping near their family. A dog near your bed feels safe and loved.",
+  "🎓 Old dogs absolutely CAN learn new tricks! Mental stimulation through training keeps them sharp.",
+  "🤗 A 20-second hug with your dog releases oxytocin — the 'love hormone' — in both of you!",
+  "🐶 Dogs have three eyelids — the third helps protect and moisten their eyes.",
+  "🏠 Dogs are most happy when they have a routine. Regular meal times make them feel secure.",
+  "🍖 Coconut oil in small amounts can improve your dog's coat and help with dry skin.",
+  "👂 Dogs can hear sounds from four times the distance that humans can.",
+  "💪 Carrying your small dog sometimes is fine, but they love walking too — it builds confidence!",
+  "🌸 Lavender scent can calm nervous dogs during thunderstorms or fireworks.",
+  "💛 Your dogs know they are loved. The way they look at you proves it every single day."
+];
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+function init() {
+  const now = new Date();
+  const dayIdx = Math.floor(Date.now() / 86400000);
+
+  // Greeting
+  const h = now.getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const names = settings.names || 'Mom & Dad';
+  document.getElementById('headerGreeting').textContent = greet + ', ' + names + '! 💛';
+  document.getElementById('headerDate').textContent = now.toLocaleDateString('en-US', {weekday:'long',month:'long',day:'numeric',year:'numeric'});
+
+  // Quote
+  const q = quotes[dayIdx % quotes.length];
+  document.getElementById('quoteText').textContent = '"' + q.text + '"';
+  document.getElementById('quoteAttr').textContent = q.attr;
+
+  // Dog tip
+  document.getElementById('dogTip').textContent = dogTips[dayIdx % dogTips.length];
+
+  // Settings
+  if (settings.names) document.getElementById('namesInput').value = settings.names;
+  if (settings.dog1) document.getElementById('dog1Input').value = settings.dog1;
+  if (settings.dog2) document.getElementById('dog2Input').value = settings.dog2;
+  if (settings.dog3) document.getElementById('dog3Input').value = settings.dog3;
+  if (settings.income) document.getElementById('incomeInput').value = settings.income;
+  if (settings.spent) document.getElementById('spentInput').value = settings.spent;
+
+  // Sync bar
+  document.getElementById('syncBar').textContent = '✅ App is ready! All data saves on your phone.';
+  document.getElementById('syncBar').className = 'sync-bar online';
+
+  renderAll();
+  checkRemindersNow();
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function nav(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════
+// RENDER ALL
+// ══════════════════════════════════════════
+function renderAll() {
+  renderMeds(); renderBills(); renderNotes(); renderDrs();
+  renderTodayReminders(); renderUpcoming(); updateBudget();
+}
+
+// ══════════════════════════════════════════
+// MEDICATIONS
+// ══════════════════════════════════════════
+function showAddMed() { document.getElementById('addMedPopup').classList.add('show'); }
+
+function saveMed() {
+  const name = document.getElementById('medName').value.trim();
+  if (!name) { alert('Please enter the medication name!'); return; }
+  const med = {
+    id: Date.now(), name,
+    dose: document.getElementById('medDose').value,
+    time: document.getElementById('medTime').value,
+    pills: parseInt(document.getElementById('medPills').value) || 0,
+    who: document.getElementById('medWho').value,
+    taken: false
+  };
+  meds.push(med);
+  save('fam_meds', meds);
+  closePopup('addMedPopup');
+  document.getElementById('medName').value = '';
+  document.getElementById('medDose').value = '';
+  document.getElementById('medPills').value = '';
+  renderMeds(); renderTodayReminders();
+}
+
+function toggleMedTaken(id) {
+  const m = meds.find(x => x.id === id);
+  if (m) { m.taken = !m.taken; save('fam_meds', meds); renderMeds(); renderTodayReminders(); }
+}
+
+function deleteMed(id) {
+  if (!confirm('Remove this medication?')) return;
+  meds = meds.filter(x => x.id !== id); save('fam_meds', meds); renderMeds(); renderTodayReminders();
+}
+
+const timeLabels = {morning:'🌅 Morning', noon:'☀️ Noon', evening:'🌆 Evening', bedtime:'🌙 Bedtime', asneeded:'💫 As Needed'};
+
+function renderMeds() {
+  const el = document.getElementById('medsList');
+  const rel = document.getElementById('refillList');
+  if (!meds.length) {
+    el.innerHTML = '<div style="text-align:center;color:#888;padding:20px;font-size:18px;">No medications yet. Add one below! 👇</div>';
+    rel.innerHTML = '<div style="color:#888;font-size:17px;padding:10px;">No medications added.</div>';
+    return;
+  }
+  el.innerHTML = meds.map(m => {
+    const refill = m.pills <= 0 ? '' : m.pills <= 7 ? `<span class="med-refill refill-now">⚠️ REFILL NOW — only ${m.pills} pills left!</span>` : m.pills <= 14 ? `<span class="med-refill refill-soon">⏳ Refill soon — ${m.pills} pills left</span>` : `<span class="med-refill refill-ok">✅ ${m.pills} pills left</span>`;
+    return `<div class="med-item" style="${m.taken ? 'opacity:0.6;' : ''}">
+      <div class="med-name">${esc(m.name)}</div>
+      <div class="med-detail">${m.dose ? esc(m.dose) + ' · ' : ''}${timeLabels[m.time] || m.time} · ${m.who}</div>
+      ${refill ? '<div style="margin-top:8px;">'+refill+'</div>' : ''}
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button onclick="toggleMedTaken(${m.id})" style="padding:10px 16px;font-size:16px;font-weight:700;border:none;border-radius:10px;cursor:pointer;background:${m.taken ? '#ccc' : '#2E7D32'};color:white;">
+          ${m.taken ? '↩️ Undo' : '✅ Taken!'}
+        </button>
+        <button onclick="deleteMed(${m.id})" style="padding:10px 16px;font-size:16px;font-weight:700;border:none;border-radius:10px;cursor:pointer;background:#C62828;color:white;">🗑️ Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const needRefill = meds.filter(m => m.pills > 0 && m.pills <= 14);
+  rel.innerHTML = needRefill.length ? needRefill.map(m => `<div class="reminder-item ${m.pills <= 7 ? '' : ''}">
+    <div class="reminder-icon">${m.pills <= 7 ? '🚨' : '⏳'}</div>
+    <div class="reminder-text">
+      <div class="reminder-label">${esc(m.name)}</div>
+      <div class="reminder-time">${m.pills} pills remaining — time to call the pharmacy!</div>
+    </div>
+  </div>`).join('') : '<div style="color:#2E7D32;font-size:17px;padding:10px;font-weight:700;">✅ All refills look good!</div>';
+}
+
+// ══════════════════════════════════════════
+// BILLS
+// ══════════════════════════════════════════
+function showAddBill() { document.getElementById('addBillPopup').classList.add('show'); }
+
+function saveBill() {
+  const name = document.getElementById('billName').value.trim();
+  if (!name) { alert('Please enter the bill name!'); return; }
+  const bill = {
+    id: Date.now(), name,
+    amount: parseFloat(document.getElementById('billAmount').value) || 0,
+    day: parseInt(document.getElementById('billDay').value) || 1,
+    paid: document.getElementById('billPaid').value === 'yes'
+  };
+  bills.push(bill);
+  save('fam_bills', bills);
+  closePopup('addBillPopup');
+  document.getElementById('billName').value = '';
+  document.getElementById('billAmount').value = '';
+  document.getElementById('billDay').value = '';
+  renderBills(); updateBudget(); renderUpcoming();
+}
+
+function toggleBillPaid(id) {
+  const b = bills.find(x => x.id === id);
+  if (b) { b.paid = !b.paid; save('fam_bills', bills); renderBills(); updateBudget(); }
+}
+
+function deleteBill(id) {
+  if (!confirm('Remove this bill?')) return;
+  bills = bills.filter(x => x.id !== id); save('fam_bills', bills); renderBills(); updateBudget();
+}
+
+function renderBills() {
+  const el = document.getElementById('billsList');
+  if (!bills.length) { el.innerHTML = '<div style="text-align:center;color:#888;padding:20px;font-size:18px;">No bills yet. Add one below! 👇</div>'; return; }
+  const today = new Date().getDate();
+  el.innerHTML = bills.map(b => {
+    const daysLeft = b.day >= today ? b.day - today : (31 - today + b.day);
+    const urgent = !b.paid && daysLeft <= 5;
+    return `<div class="bill-item ${b.paid ? 'bill-paid' : ''}">
+      <div class="bill-name">${b.paid ? '✅ ' : (urgent ? '🚨 ' : '📅 ')}${esc(b.name)}</div>
+      <div class="bill-detail">$${b.amount.toFixed(2)} · Due on the ${b.day}${ord(b.day)}${b.paid ? ' · PAID ✅' : (urgent ? ' · DUE SOON! ⚠️' : '')}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button onclick="toggleBillPaid(${b.id})" style="padding:10px 16px;font-size:16px;font-weight:700;border:none;border-radius:10px;cursor:pointer;background:${b.paid ? '#ccc' : '#2E7D32'};color:white;">
+          ${b.paid ? '↩️ Mark Unpaid' : '✅ Mark Paid!'}
+        </button>
+        <button onclick="deleteBill(${b.id})" style="padding:10px 16px;font-size:16px;font-weight:700;border:none;border-radius:10px;cursor:pointer;background:#C62828;color:white;">🗑️ Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// NOTES
+// ══════════════════════════════════════════
+function saveNote() {
+  const text = document.getElementById('newNoteText').value.trim();
+  if (!text) { alert('Please write something first!'); return; }
+  notes.unshift({id: Date.now(), text, date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})});
+  save('fam_notes', notes);
+  document.getElementById('newNoteText').value = '';
+  renderNotes();
+}
+
+function saveQuickNote() {
+  const text = document.getElementById('quickNoteText').value.trim();
+  if (!text) { alert('Please write something first!'); return; }
+  notes.unshift({id: Date.now(), text, date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})});
+  save('fam_notes', notes);
+  document.getElementById('quickNoteText').value = '';
+  alert('✅ Note saved!');
+}
+
+function deleteNote(id) {
+  if (!confirm('Delete this note?')) return;
+  notes = notes.filter(x => x.id !== id); save('fam_notes', notes); renderNotes();
+}
+
+function renderNotes() {
+  const el = document.getElementById('notesList');
+  if (!notes.length) { el.innerHTML = '<div style="text-align:center;color:#888;padding:20px;font-size:18px;">No notes yet!</div>'; return; }
+  el.innerHTML = notes.map(n => `<div class="note-item">
+    <div class="note-text">${esc(n.text)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+      <div class="note-date">📅 ${n.date}</div>
+      <button onclick="deleteNote(${n.id})" style="padding:8px 12px;font-size:15px;font-weight:700;border:none;border-radius:8px;cursor:pointer;background:#C62828;color:white;">🗑️</button>
+    </div>
+  </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// DOCTORS
+// ══════════════════════════════════════════
+function showAddDr() { document.getElementById('addDrPopup').classList.add('show'); }
+
+function saveDr() {
+  const name = document.getElementById('drName').value.trim();
+  if (!name) { alert('Please enter the appointment name!'); return; }
+  const dr = {
+    id: Date.now(), name,
+    date: document.getElementById('drDate').value,
+    time: document.getElementById('drTime').value,
+    notes: document.getElementById('drNotes').value
+  };
+  drs.push(dr);
+  drs.sort((a,b) => a.date > b.date ? 1 : -1);
+  save('fam_drs', drs);
+  closePopup('addDrPopup');
+  document.getElementById('drName').value = '';
+  document.getElementById('drDate').value = '';
+  document.getElementById('drTime').value = '';
+  document.getElementById('drNotes').value = '';
+  renderDrs(); renderUpcoming();
+}
+
+function deleteDr(id) {
+  if (!confirm('Remove this appointment?')) return;
+  drs = drs.filter(x => x.id !== id); save('fam_drs', drs); renderDrs(); renderUpcoming();
+}
+
+function renderDrs() {
+  const el = document.getElementById('drList');
+  if (!drs.length) { el.innerHTML = '<div style="text-align:center;color:#888;padding:20px;font-size:18px;">No appointments yet.</div>'; return; }
+  el.innerHTML = drs.map(d => {
+    const dateStr = d.date ? new Date(d.date + 'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}) : '';
+    return `<div class="dr-item">
+      <div class="dr-name">🩺 ${esc(d.name)}</div>
+      <div class="dr-detail">${dateStr ? '📅 ' + dateStr : ''}${d.time ? ' · ⏰ ' + fmtTime(d.time) : ''}</div>
+      ${d.notes ? '<div class="dr-detail" style="margin-top:6px;">📋 ' + esc(d.notes) + '</div>' : ''}
+      <button onclick="deleteDr(${d.id})" style="margin-top:10px;padding:8px 14px;font-size:15px;font-weight:700;border:none;border-radius:8px;cursor:pointer;background:#C62828;color:white;">🗑️ Remove</button>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// TODAY'S REMINDERS (home screen)
+// ══════════════════════════════════════════
+function renderTodayReminders() {
+  const el = document.getElementById('todayReminders');
+  const items = [];
+
+  // Medications due today
+  const timeOrder = {morning:0, noon:1, evening:2, bedtime:3, asneeded:4};
+  meds.forEach(m => {
+    items.push({
+      icon: m.taken ? '✅' : '💊',
+      label: m.name + (m.dose ? ' — ' + m.dose : ''),
+      time: timeLabels[m.time],
+      done: m.taken
+    });
+  });
+
+  // Bills due within 7 days
+  const today = new Date().getDate();
+  bills.filter(b => !b.paid).forEach(b => {
+    const daysLeft = b.day >= today ? b.day - today : (31 - today + b.day);
+    if (daysLeft <= 7) items.push({icon:'💳', label: b.name + ' — $' + b.amount.toFixed(2), time: 'Due in ' + daysLeft + ' day' + (daysLeft !== 1 ? 's' : ''), done: false});
+  });
+
+  // Upcoming doctors (within 14 days)
+  const now = new Date(); now.setHours(0,0,0,0);
+  drs.forEach(d => {
+    if (!d.date) return;
+    const dt = new Date(d.date + 'T12:00'); dt.setHours(0,0,0,0);
+    const diff = Math.round((dt - now) / 86400000);
+    if (diff >= 0 && diff <= 14) items.push({icon:'🩺', label: d.name, time: diff === 0 ? '🚨 TODAY!' : 'In ' + diff + ' day' + (diff !== 1 ? 's' : ''), done: false});
+  });
+
+  if (!items.length) {
+    el.innerHTML = '<div style="text-align:center;color:#2E7D32;font-size:18px;font-weight:700;padding:16px;">🎉 Nothing urgent today!<br>Have a wonderful day! 💛</div>';
+    return;
+  }
+  el.innerHTML = items.map(i => `<div class="reminder-item ${i.done ? 'reminder-done' : ''}">
+    <div class="reminder-icon">${i.icon}</div>
+    <div class="reminder-text">
+      <div class="reminder-label">${esc(i.label)}</div>
+      <div class="reminder-time">${i.time}</div>
+    </div>
+  </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// BUDGET
+// ══════════════════════════════════════════
+function saveSettings() {
+  settings.names = document.getElementById('namesInput').value;
+  settings.dog1 = document.getElementById('dog1Input').value;
+  settings.dog2 = document.getElementById('dog2Input').value;
+  settings.dog3 = document.getElementById('dog3Input').value;
+  save('fam_settings', settings);
+  const names = settings.names || 'Mom & Dad';
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('headerGreeting').textContent = greet + ', ' + names + '! 💛';
+}
+
+function saveBudget() {
+  settings.income = document.getElementById('incomeInput').value;
+  settings.spent = document.getElementById('spentInput').value;
+  save('fam_settings', settings);
+  updateBudget();
+}
+
+function updateBudget() {
+  const income = parseFloat(settings.income) || 0;
+  const spent = parseFloat(settings.spent) || 0;
+  const billTotal = bills.reduce((s,b) => s + (b.amount || 0), 0);
+  const left = income - billTotal - spent;
+  document.getElementById('budgetIncome').textContent = '$' + income.toFixed(2);
+  document.getElementById('budgetBills').textContent = '$' + billTotal.toFixed(2);
+  document.getElementById('budgetSpent').textContent = '$' + spent.toFixed(2);
+  document.getElementById('budgetLeft').textContent = '$' + left.toFixed(2);
+  document.getElementById('budgetLeft').style.color = left >= 0 ? '#2E7D32' : '#C62828';
+}
+
+// ══════════════════════════════════════════
+// UPCOMING
+// ══════════════════════════════════════════
+function renderUpcoming() {
+  const el = document.getElementById('upcomingList');
+  const items = [];
+  const now = new Date(); now.setHours(0,0,0,0);
+  drs.forEach(d => {
+    if (!d.date) return;
+    const dt = new Date(d.date + 'T12:00'); dt.setHours(0,0,0,0);
+    const diff = Math.round((dt - now) / 86400000);
+    if (diff >= 0) items.push({sort: diff, html: `<div class="dr-item" style="margin-bottom:10px;">
+      <div class="dr-name">🩺 ${esc(d.name)}</div>
+      <div class="dr-detail">${new Date(d.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${d.time ? ' at ' + fmtTime(d.time) : ''}</div>
+      ${diff === 0 ? '<div style="color:#C62828;font-weight:800;font-size:17px;margin-top:4px;">🚨 THIS IS TODAY!</div>' : diff <= 3 ? '<div style="color:#856404;font-weight:700;font-size:15px;margin-top:4px;">⚠️ Coming up very soon!</div>' : ''}
+    </div>`});
+  });
+  const today = new Date().getDate();
+  bills.filter(b => !b.paid).forEach(b => {
+    const daysLeft = b.day >= today ? b.day - today : (31 - today + b.day);
+    if (daysLeft <= 10) items.push({sort: daysLeft, html: `<div class="bill-item" style="margin-bottom:10px;">
+      <div class="bill-name">${daysLeft <= 3 ? '🚨 ' : '📅 '}${esc(b.name)}</div>
+      <div class="bill-detail">$${b.amount.toFixed(2)} due in ${daysLeft} day${daysLeft !== 1 ? 's' : ''}</div>
+    </div>`});
+  });
+  items.sort((a,b) => a.sort - b.sort);
+  el.innerHTML = items.length ? items.map(i => i.html).join('') : '<div style="color:#2E7D32;font-size:17px;padding:10px;font-weight:700;">✅ Nothing coming up soon!</div>';
+}
+
+// ══════════════════════════════════════════
+// REMINDERS
+// ══════════════════════════════════════════
+function setReminder() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('remTime').value = h + ':' + m;
+  document.getElementById('reminderPopup').classList.add('show');
+}
+
+function saveReminder() {
+  const text = document.getElementById('remText').value.trim();
+  if (!text) { alert('Please type what to remember!'); return; }
+  reminders.push({id: Date.now(), text, time: document.getElementById('remTime').value, repeat: document.getElementById('remRepeat').value});
+  save('fam_reminders', reminders);
+  closePopup('reminderPopup');
+  document.getElementById('remText').value = '';
+  alert('✅ Reminder set! 💛');
+}
+
+function checkRemindersNow() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const t = hh + ':' + mm;
+  reminders.forEach(r => {
+    if (r.time === t) showAlert('⏰ Reminder!', r.text);
+  });
+  // Refill alerts
+  meds.filter(m => m.pills > 0 && m.pills <= 3).forEach(m => {
+    showAlert('🚨 Refill Needed!', m.name + ' only has ' + m.pills + ' pills left. Time to call the pharmacy!');
+  });
+  // Bill due tomorrow
+  const today = new Date().getDate();
+  bills.filter(b => !b.paid && b.day === today + 1).forEach(b => {
+    showAlert('💳 Bill Due Tomorrow!', b.name + ' ($' + b.amount.toFixed(2) + ') is due tomorrow!');
+  });
+}
+
+function showAlert(title, msg) {
+  document.getElementById('alertTitle').textContent = title;
+  document.getElementById('alertMsg').textContent = msg;
+  document.getElementById('alertPopup').classList.add('show');
+}
+
+// ══════════════════════════════════════════
+// PRINT & EXPORT
+// ══════════════════════════════════════════
+function printAll() { window.print(); }
+
+function exportData() {
+  const data = { meds, bills, notes, drs, reminders, settings, exported: new Date().toLocaleString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'family-app-backup.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  alert('✅ Backup saved! Keep it safe. 💛');
+}
+
+// ══════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════
+function closePopup(id) { document.getElementById(id).classList.remove('show'); }
+function esc(t){ if(!t)return''; const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function ord(n){const s=['th','st','nd','rd'];const v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+function fmtTime(t){if(!t)return'';const [h,m]=t.split(':').map(Number);const ampm=h>=12?'PM':'AM';const hh=h%12||12;return hh+':'+String(m).padStart(2,'0')+' '+ampm;}
+
+// ══════════════════════════════════════════
+// AUTO REMINDER CHECK every 30 min
+// ══════════════════════════════════════════
+setTimeout(checkRemindersNow, 2000);
+setInterval(checkRemindersNow, 30 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') checkRemindersNow(); });
+
+// START
+init();
+</script>
+</body>
+</html>
